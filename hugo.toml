@@ -23,7 +23,6 @@ defaultContentLanguage = "es"
   BookComments = false
   BookPortableLinks = 'warning'
   BookDateFormat = '02/01/2006'
-  BookRepo = 'https://github.com/LorenaLResusta/Mantenimiento-Contenedores'
 
   # Enlaces entre los dos módulos del curso de especialización y al portal de FP (shortcode relacion)
   [params.modulos]
