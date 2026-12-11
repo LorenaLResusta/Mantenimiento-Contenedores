@@ -3,11 +3,11 @@
 # Curso de especialización de FP de Grado Superior en Despliegue de productos software en contenedores
 # Real Decreto 144/2026, de 25 de febrero (BOE-A-2026-4672, 28/02/2026).
 #
-# REVISAR: el texto se ha transcrito por fragmentos desde el PDF del BOE. Antes de usarlo en la
-# programación, cotéjalo con el BOE (especialmente los títulos de RA3, RA4 y RA5 y los CE RA1.b,
-# RA1.c, RA1.d, RA2.d, RA4.e y RA4.g). Si corriges algo aquí, el shortcode {{< ra >}} lo actualiza en todo el sitio.
+# Títulos de los RA cotejados con el BOE el 11/12/2026. Los CE se transcribieron por fragmentos:
+# cotéjalos con el BOE (anexo I, págs. 30507-30509) antes de usarlos en la programación.
+# Si corriges algo aquí, el shortcode {{< ra >}} lo actualiza en todo el sitio.
 RA1:
-  titulo: "Integra la conectividad a través de la red de datos entre el contenedor y los sistemas de monitorización y alarmas asociados."
+  titulo: "Integra la conectividad a través de la red de datos entre el contenedor y los sistemas de monitorización y alarmas asociados, asegurando el flujo de información y cumpliendo las especificaciones y criterios de seguridad digital para permitir su interconexión."
   ce:
     a: "Se ha verificado la integración de un contenedor con el sistema de monitorización, probando las comunicaciones y comprobando la integridad de los datos enviados y recibidos y que dichos datos son almacenados en el sistema remoto."
     b: "Se han configurado los umbrales de los contadores y las cadenas de texto requeridas en los eventos, de acuerdo con los valores recogidos en la documentación para generar diferentes tipos de indicadores."
@@ -17,7 +17,7 @@ RA1:
     f: "Se han auditado las comunicaciones entre el contenedor y los sistemas de monitorización y alarmas, verificando que sólo los protocolos y puertos requeridos para dicha comunicación están habilitados."
     g: "Se han configurado las reglas de protección y seguridad tecnológica entre el contenedor y el entorno de monitorización y alarmas."
 RA2:
-  titulo: "Valida el sistema desplegado, comprobando su estado, indicadores y el rendimiento esperado."
+  titulo: "Valida el sistema desplegado, comprobando su estado, indicadores y el rendimiento esperado, según especificaciones para monitorizar su funcionalidad y calidad de servicio."
   ce:
     a: "Se han documentado las métricas proporcionadas por una aplicación, explicando cada contador y verificando que se incluyen tanto indicadores de capacidad como de rendimiento y calidad."
     b: "Se han implementado unos indicadores, realizando las fórmulas y cálculos sobre los contadores proporcionados por el sistema, especificando los umbrales para cada tipo de indicador."
@@ -26,14 +26,14 @@ RA2:
     e: "Se han documentado las pruebas ejecutadas, almacenando los resultados y evidencias de ejecución junto con los indicadores y archivos de registro."
     f: "Se han monitorizado los indicadores y su evolución, usando el sistema de monitorización y comprobando que el rendimiento de la aplicación no se excede de los umbrales marcados."
 RA3:
-  titulo: "Extrae datos e información, ejecutándolo manualmente o previa programación del proceso, para el control del sistema y la toma de decisiones."
+  titulo: "Extrae datos e información, ejecutándolo manualmente o previa programación del proceso en su caso, para el control y toma de decisiones."
   ce:
     a: "Se han observado periódicamente los archivos de registro de una aplicación, chequeando que no existen errores ni salidas inesperadas de la aplicación, reportando dichos fallos en caso de ocurrir."
     b: "Se han monitorizado los accesos al sistema, detectando intentos con contraseña equivocada o ataques por fuerza bruta, bloqueando los no permitidos."
     c: "Se han revisado periódicamente los datos generados por fallos o reinicios de la aplicación, tales como volcados de memoria (crashdumps), registros de error (log), entre otros, para corregir el origen del fallo."
     d: "Se ha comprobado el rendimiento del equipo, evaluando y comparando indicadores tales como uso de CPU, de memoria, acceso a disco y otros."
 RA4:
-  titulo: "Ejecuta procesos de seguridad digital tales como backup y actualizaciones del software, programándolos y ejecutándolos."
+  titulo: "Ejecuta procesos de seguridad digital tales como backup, programándolos y ejecutándolos, garantizando integridad y disponibilidad de la aplicación o instalación de actualizaciones de nuevas versiones de software o parches de mantenimiento y de corrección de posibles vulnerabilidades."
   ce:
     a: "Se han programado las copias de seguridad de una aplicación, configurándolas para que sean ejecutadas periódicamente y verificando su ejecución para que se asegure la recuperación del sistema en caso de fallo."
     b: "Se han exportado a un medio externo los ficheros de backup producidos por la aplicación, de acuerdo con las políticas de almacenamiento, rotación y limpieza."
@@ -45,7 +45,7 @@ RA4:
     h: "Se ha chequeado el funcionamiento de la aplicación y la integridad de los datos una vez actualizada, ejecutando pruebas en entornos previos y producción."
     i: "Se ha documentado la actualización de las versiones software, actualizando el repositorio y garantizando la trazabilidad de los procesos, con el fin de facilitar su seguimiento."
 RA5:
-  titulo: "Ejecuta tareas de terminación del contenedor, eliminando programas y datos relacionados de forma segura."
+  titulo: "Ejecuta tareas de terminación del contenedor, eliminando programas y datos relacionados en condiciones de ciberseguridad, para reutilizar el almacenamiento."
   ce:
     a: "Se ha terminado la aplicación software desplegada en contenedor cuando no va a ser usada, verificando que los recursos usados por el contenedor en la infraestructura han quedado liberados."
     b: "Se han eliminado las copias de seguridad digital (backup) y los archivos de registro almacenados en sistemas externos, asegurando que no es posible ya su restauración mediante técnicas de recuperación de datos."
