@@ -1,0 +1,84 @@
+{
+ "paginas": {
+  "ud01-monitorizacion-alarmas/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Las cuatro señales doradas",
+    "texto": "El libro de SRE de Google resume qué vigilar en cualquier servicio: latencia, tráfico, errores y saturación. Si solo puedes medir cuatro cosas, que sean esas.",
+    "fuente": "Google SRE Book · Monitoring distributed systems",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Fastly: detectado en un minuto",
+    "texto": "El 8 de junio de 2021 un cliente de Fastly cambió una configuración válida que activó un fallo latente: el 85 % de su red devolvió errores y cayeron webs de medios y gobiernos. La monitorización lo detectó en un minuto y en 49 estaba resuelto.",
+    "fuente": "Fastly · Summary of June 8 outage",
+    "url": "https://www.fastly.com/blog/summary-of-june-8-outage"
+   }
+  ],
+  "ud02-validacion-sistema/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Pruebas de humo",
+    "texto": "El nombre viene del hardware: enciendes el aparato y miras si sale humo. En software es la prueba rápida que confirma que lo básico funciona antes de seguir validando.",
+    "fuente": "Wikipedia · Smoke testing (software)",
+    "url": "https://en.wikipedia.org/wiki/Smoke_testing_(software)"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Una actualización y 8,5 millones de pantallas azules",
+    "texto": "El 19 de julio de 2024 una actualización de contenido de CrowdStrike bloqueó unos 8,5 millones de equipos Windows: aeropuertos, bancos y hospitales. Se publicó para todos a la vez, sin validación escalonada.",
+    "fuente": "TechCrunch · Microsoft says 8.5M devices affected",
+    "url": "https://techcrunch.com/2024/07/20/microsoft-says-8-5m-windows-devices-were-affected-by-crowdstrike-outage/"
+   }
+  ],
+  "ud03-extraccion-datos/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "syslog nació con el correo",
+    "texto": "Eric Allman creó syslog en los años 80 como parte del servidor de correo Sendmail. Acabó siendo el estándar de registro en Unix y redes.",
+    "fuente": "Wikipedia · Syslog",
+    "url": "https://es.wikipedia.org/wiki/Syslog"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Una sonda perdida por las unidades",
+    "texto": "En 1999 la NASA perdió la Mars Climate Orbiter porque un equipo entregaba datos en libras-fuerza y otro los esperaba en newtons. Al extraer y pasar datos entre sistemas, el formato y las unidades importan.",
+    "fuente": "Wikipedia · Mars Climate Orbiter",
+    "url": "https://es.wikipedia.org/wiki/Mars_Climate_Orbiter"
+   }
+  ],
+  "ud04-backup-actualizaciones/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El martes de parches",
+    "texto": "Desde 2003 Microsoft publica sus actualizaciones de seguridad el segundo martes de cada mes («Patch Tuesday»), para que los administradores puedan planificarlas.",
+    "fuente": "Wikipedia · Patch Tuesday",
+    "url": "https://es.wikipedia.org/wiki/Patch_Tuesday"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Dos semanas para restaurar",
+    "texto": "En abril de 2022 un script de mantenimiento de Atlassian borró por error los sitios de 775 clientes. Tenían copias, pero restaurarlas una a una llevó hasta 14 días. Una copia que no sabes restaurar rápido no basta.",
+    "fuente": "Atlassian · Post-incident review April 2022",
+    "url": "https://www.atlassian.com/engineering/post-incident-review-april-2022-outage"
+   }
+  ],
+  "ud05-terminacion/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "30 segundos para despedirse",
+    "texto": "Al parar un pod, Kubernetes le envía SIGTERM y espera 30 segundos por defecto (terminationGracePeriodSeconds) antes de forzar con SIGKILL. Ese tiempo sirve para cerrar conexiones y guardar el estado.",
+    "fuente": "Kubernetes Docs · Pod termination",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El cierre de Google+",
+    "texto": "Google cerró la versión para consumidores de Google+ en abril de 2019 y adelantó la fecha tras descubrir un fallo de su API que exponía datos de millones de usuarios. Dar de baja un servicio también se planifica: avisos, exportación de datos y borrado.",
+    "fuente": "Wikipedia · Google+",
+    "url": "https://es.wikipedia.org/wiki/Google%2B"
+   }
+  ]
+ }
+}
