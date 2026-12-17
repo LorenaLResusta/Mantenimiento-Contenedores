@@ -70,3 +70,20 @@ defaultContentLanguage = "es"
     name = "RD 144/2026 (BOE)"
     url = "https://www.boe.es/boe/dias/2026/02/28/pdfs/BOE-A-2026-4672.pdf"
     weight = 50
+
+# Versiones en texto plano para leer sin HTML: llms.txt (mapa del sitio) e index.txt en cada página
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+[outputFormats.texto]
+  mediaType = "text/plain"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "rss", "llms", "texto"]
+  section = ["html", "rss", "texto"]
+  page = ["html", "texto"]
