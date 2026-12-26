@@ -1,0 +1,54 @@
+quiz:
+- q: "¿Qué tipo de métrica es la memoria que usa un contenedor ahora mismo?"
+  o: ["Un medidor (gauge): sube y baja", "Un contador", "Un histograma", "Un registro"]
+  e: "Un contador solo crece, como el total de peticiones."
+  ref: "3-contadores-medidores-e-histogramas"
+- q: "¿Para qué sirve un histograma?"
+  o: ["Para saber cómo se reparten los valores, por ejemplo las latencias", "Para sumar dinero", "Para guardar texto", "Para dibujar el logotipo"]
+  e: "Con él se calculan los percentiles."
+  ref: "3-contadores-medidores-e-histogramas"
+- q: "Un disco se llena al 80 %. ¿Qué umbral avisa mejor?"
+  o: ["Uno que prediga cuándo se llenará", "El 100 %", "El 1 %", "Ninguno"]
+  e: "`predict_linear` estima si se llenará en las próximas horas."
+  ref: "4-umbrales"
+- q: "¿Qué hace Alertmanager al agrupar?"
+  o: ["Junta alertas relacionadas en un solo aviso", "Borra alertas", "Suma métricas", "Cambia umbrales"]
+  e: "Veinte avisos por la misma caída no ayudan."
+  ref: "6-gestión-de-alarmas-con-alertmanager"
+- q: "¿Para qué sirve un silencio?"
+  o: ["Para no avisar durante un mantenimiento previsto", "Para apagar Prometheus", "Para borrar métricas", "Para ocultar un fallo al jefe"]
+  e: "Siempre con fecha de fin y un motivo."
+  ref: "6-gestión-de-alarmas-con-alertmanager"
+- q: "¿Por qué no se publica Prometheus en Internet?"
+  o: ["Sus métricas describen todo tu sistema", "Porque va lento", "Porque gasta datos", "Porque es feo"]
+  e: "Y por defecto no pide contraseña."
+  ref: "7-seguridad-de-la-monitorización"
+- q: "¿Qué mide `rate(peticiones_total[5m])`?"
+  o: ["Peticiones por segundo, de media en cinco minutos", "El total desde el arranque", "Peticiones en cinco horas", "El máximo"]
+  e: "Un contador en bruto casi nunca se mira directamente."
+  ref: "5-indicadores-derivados-agregado-y-correlación"
+parejas:
+- ["Exporter", "Traduce datos al formato de Prometheus"]
+- ["PromQL", "Lenguaje de consultas"]
+- ["Etiqueta", "Dimensión de una métrica"]
+- ["Regla de grabación", "Guarda una consulta ya calculada"]
+- ["Inhibición", "Calla alertas causadas por otra"]
+- ["Correlación", "Dos métricas que cambian juntas"]
+caza:
+  titulo: "Estas reglas de alerta tienen tres errores"
+  lineas:
+  - ["groups:"]
+  - ["  - name: bicialacant"]
+  - ["    rules:"]
+  - ["      - alert: ApiCaida"]
+  - ["        expr: up{job=\"api\"} == 1", "up vale 1 cuando responde. La alerta es == 0."]
+  - ["        for: 2m"]
+  - ["        labels: { severidad: critica }"]
+  - ["      - alert: MuchosErrores"]
+  - ["        expr: errores_total > 100", "Un contador solo crece: saltaría para siempre. Se usa rate() y una proporción."]
+  - ["        for: 5m"]
+  - ["        labels: { severidad: aviso }"]
+  - ["      - alert: DiscoLleno"]
+  - ["        expr: disco_usado_porcentaje > 80"]
+  - ["        for: 10m"]
+  - ["        annotations: { resumen: \"Algo va mal\" }", "No dice qué ni qué hacer. Se indica el equipo, el valor y el enlace a la guía."]

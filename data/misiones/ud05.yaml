@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué es lo primero de un plan de baja?"
+  o: ["El inventario de lo que hay y quién lo usa", "Borrar", "Apagar los servidores", "Avisar a la prensa"]
+  e: "Siempre aparece algo que depende del servicio."
+  ref: "1-el-plan-de-baja"
+- q: "¿Qué política del volumen conserva los datos al borrar el PVC?"
+  o: ["`Retain`", "`Delete`", "`Always`", "`Never`"]
+  e: "Útil para no perder datos, pero después hay que borrarlos a mano."
+  ref: "2-lo-que-sobrevive-a-kubectl-delete"
+- q: "¿Qué haces con los datos que la ley obliga a conservar?"
+  o: ["Archivarlos, protegidos y con fecha de borrado", "Borrarlos", "Publicarlos", "Dejarlos en producción"]
+  e: "Se documenta el motivo y el plazo."
+  ref: "3-borrar-datos-personales-en-una-base-de-datos"
+- q: "¿Por qué sobrescribir un SSD no garantiza el borrado?"
+  o: ["El disco reparte las escrituras por celdas distintas", "Porque es lento", "Porque es caro", "Sí lo garantiza"]
+  e: "Se usa la orden de borrado del fabricante o se destruye la clave de cifrado."
+  ref: "4-borrado-seguro-y-sus-límites"
+- q: "¿Qué queda a menudo olvidado al dar de baja un servicio?"
+  o: ["Copias, registros DNS, certificados y cuentas", "El nombre", "El código fuente", "Nada"]
+  e: "Un subdominio olvidado puede acabar en manos de otra persona."
+  ref: "2-lo-que-sobrevive-a-kubectl-delete"
+- q: "¿Cuándo se retiran las alertas del servicio?"
+  o: ["Justo antes o durante el apagado previsto", "Un año después", "Nunca", "Meses antes"]
+  e: "Demasiado pronto te deja sin vigilancia. Tarde, con falsas alarmas."
+  ref: "5-desintegrar-la-monitorización"
+- q: "¿Quién debería comprobar el borrado?"
+  o: ["Alguien distinto de quien lo hizo", "Nadie", "Quien lo hizo", "El cliente a solas"]
+  e: "Cuatro ojos ven más que dos."
+  ref: "6-comprobar-y-certificar"
+parejas:
+- ["Borrado criptográfico", "Destruir la clave"]
+- ["Seudonimizar", "Cambiar el nombre por un código"]
+- ["Certificado de borrado", "Prueba de lo que se eliminó"]
+- ["Finalizer", "Impide que un objeto se borre del todo"]
+- ["`VACUUM FULL`", "Reescribe la tabla sin filas muertas"]
+- ["DNS huérfano", "Apunta a algo que ya no existe"]
+caza:
+  titulo: "Plan de baja con tres errores"
+  lineas:
+  - ["Baja de BiciAlacant"]
+  - ["1. Inventario: Pods, volúmenes, copias, DNS, certificados y cuentas."]
+  - ["2. Aviso a las personas usuarias con un mes de antelación."]
+  - ["3. Exportar los datos que hay que conservar por ley."]
+  - ["4. kubectl delete namespace bicialacant, y con eso está todo borrado.", "Quedan copias externas, volúmenes con Retain, imágenes, DNS y registros."]
+  - ["5. Las copias se dejan, por si alguien las pide algún día.", "Contienen datos personales. Se conservan solo con un motivo y un plazo."]
+  - ["6. Quitar los registros DNS y revocar los certificados."]
+  - ["7. Desactivar las cuentas de servicio."]
+  - ["8. El certificado de borrado se firma antes de empezar.", "Se firma al final, tras comprobar cada punto."]

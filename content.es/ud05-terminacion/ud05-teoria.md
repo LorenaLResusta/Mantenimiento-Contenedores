@@ -160,6 +160,9 @@ La baja se **comprueba** con una lista automatizada (el *script* `comprobar-baja
   explain: "Así se puede demostrar qué se hizo y con qué garantías."
 {{< /quiz >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-terminacion/ud05-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Reglamento General de Protección de Datos, art. 5 (limitación del plazo de conservación) y art. 17 (supresión) — <https://www.boe.es/doue/2016/119/L00001-00088.pdf>

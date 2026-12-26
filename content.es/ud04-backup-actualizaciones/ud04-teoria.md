@@ -298,6 +298,9 @@ Con los tres, cualquier persona puede responder: ¿qué versión había el día 
   explain: "La trazabilidad se construye documentando cada cambio en los tres sitios."
 {{< /quiz >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-backup-actualizaciones/ud04-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - PostgreSQL: *Backup and Restore* (`pg_dump`, `pg_restore`) — <https://www.postgresql.org/docs/current/backup.html>

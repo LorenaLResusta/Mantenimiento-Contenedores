@@ -13,5 +13,6 @@ Un sistema que nadie observa falla en silencio. En esta unidad conectas BiciAlac
 |---|---|
 | [Teoría](/ud01-monitorizacion-alarmas/ud01-teoria/) | Métricas, eventos y registros · modelo *pull* y exportadores · `ServiceMonitor` · comprobar la integración en cuatro puntos · tipos de métrica · umbrales sobre contadores y sobre textos de eventos · reglas de grabación (agregado y correlación) · Alertmanager: agrupación, categorización, inhibición y silencios · auditoría y protección de la monitorización (3 h) |
 | [Prácticas](/ud01-monitorizacion-alarmas/ud01-practicas/) | 1.1 Conectar BiciAlacant con Prometheus · 1.2 Umbrales · 1.3 Indicadores derivados · 1.4 Alarmas categorizadas con Alertmanager · 1.5 Auditoría (autónoma) · 1.6 Libro de operaciones (proyecto) · reto con postgres-exporter (6 h) |
+| [Juego](/ud01-monitorizacion-alarmas/ud01-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 9 horas (3 h de teoría y 6 h de prácticas). **Hito H1:** sistema observado.

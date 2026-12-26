@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué indica el RPO?"
+  o: ["Cuántos datos puedes perder, en tiempo", "Cuánto tardas en volver", "Cuánto cuesta", "Cuántas copias hay"]
+  e: "Si haces una copia al día, puedes perder hasta un día."
+  ref: "1-rpo-rto-y-política-de-copias"
+- q: "¿Qué copias en un clúster con todo en Git?"
+  o: ["Los datos y los secretos que no están en Git", "Las imágenes públicas", "Los Pods", "Nada"]
+  e: "Los manifiestos se vuelven a aplicar desde Git."
+  ref: "2-qué-hay-que-copiar-en-un-sistema-de-contenedores"
+- q: "¿Qué demuestra que una copia sirve?"
+  o: ["Haberla restaurado", "Que pesa mucho", "Que terminó sin errores", "Que está en la nube"]
+  e: "Una copia sin probar es una esperanza."
+  ref: "6-mantenimiento-preventivo-la-prueba-de-restauración"
+- q: "¿Cuántas copias, soportes y sitios pide la regla 3-2-1?"
+  o: ["3 copias, 2 soportes, 1 fuera", "3 discos, 2 nubes, 1 USB", "3 días, 2 meses, 1 año", "3 servidores, 2 redes, 1 clave"]
+  e: "La copia de fuera te salva de un incendio."
+  ref: "1-rpo-rto-y-política-de-copias"
+- q: "¿Qué se hace antes de actualizar una base de datos?"
+  o: ["Copia, prueba en otro entorno y plan de vuelta atrás", "Nada", "Avisar a la prensa", "Borrar la copia anterior"]
+  e: "Muchas migraciones no se pueden deshacer sin copia."
+  ref: "8-actualizar-sin-perder-datos"
+- q: "Sale un parche crítico para el sistema de los nodos. ¿Cómo lo aplicas sin parar?"
+  o: ["Nodo a nodo, vaciándolo antes con `drain`", "Todos a la vez", "El día de más uso", "No se aplica"]
+  e: "Los Pods pasan a los otros nodos mientras tanto."
+  ref: "7-mantener-el-software-versiones-parches-y-vulnerabilidades"
+- q: "¿Qué debe tener un registro de cambios?"
+  o: ["Qué, quién, cuándo, por qué y cómo deshacerlo", "Solo la fecha", "Solo el nombre", "Una foto"]
+  e: "Meses después te contestará la pregunta «¿por qué?»."
+  ref: "9-documentar-los-cambios-trazabilidad"
+parejas:
+- ["RTO", "Tiempo máximo para recuperarse"]
+- ["Velero", "Copias de Kubernetes"]
+- ["`pg_dump`", "Copia lógica de PostgreSQL"]
+- ["Bloqueo de objetos", "Nadie puede borrar la copia"]
+- ["CVE", "Vulnerabilidad publicada"]
+- ["Expandir y contraer", "Cambiar el esquema en pasos compatibles"]
+caza:
+  titulo: "Guion de copias con tres errores"
+  lineas:
+  - ["#!/usr/bin/env bash"]
+  - ["set -euo pipefail"]
+  - ["FECHA=$(date +%F)"]
+  - ["pg_dump -Fc bicialacant > /copias/bici.dump", "Siempre el mismo nombre: cada copia pisa la anterior. Falta $FECHA."]
+  - ["sha256sum /copias/bici.dump > /copias/bici.sha256"]
+  - ["chmod 777 /copias", "Cualquiera podría leer o borrar las copias. Es 700."]
+  - ["aws s3 cp /copias/bici.dump \"s3://copias-bici/$FECHA/\""]
+  - ["find /copias -name '*.dump' -mtime +14 -delete"]
+  - ["echo \"copia correcta\" # nunca se ha probado a restaurar", "Solo sabes que el fichero existe. Hay que restaurar de vez en cuando."]

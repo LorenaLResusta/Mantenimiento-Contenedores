@@ -1,0 +1,49 @@
+quiz:
+- q: "¿Qué diferencia hay entre SLA y SLO?"
+  o: ["El SLA es el contrato y el SLO, tu objetivo interno", "Son iguales", "El SLO lo firma el cliente", "El SLA es una métrica"]
+  e: "El SLO suele ser más exigente, para tener margen."
+  ref: "3-del-acuerdo-de-nivel-de-servicio-a-los-indicadores"
+- q: "¿Qué mide el método USE?"
+  o: ["Uso, saturación y errores de un recurso", "Usuarios, sesiones y envíos", "Uptime, servidor y equipo", "Usabilidad"]
+  e: "RED mira los servicios. USE mira los recursos."
+  ref: "2-documentar-las-métricas-de-una-aplicación"
+- q: "Consumes el presupuesto de errores en una semana. ¿Qué haces?"
+  o: ["Frenar los cambios y mejorar la estabilidad", "Desplegar más", "Bajar el objetivo", "Borrar los datos"]
+  e: "El presupuesto sirve para decidir, no para adornar un panel."
+  ref: "3-del-acuerdo-de-nivel-de-servicio-a-los-indicadores"
+- q: "¿Qué busca una prueba de estrés?"
+  o: ["El punto en el que el sistema deja de responder bien", "Fallos de ortografía", "Que todo sea verde", "Vulnerabilidades"]
+  e: "La prueba de carga usa el tráfico esperado."
+  ref: "6-tipos-de-prueba"
+- q: "¿Qué debe incluir una alarma del catálogo?"
+  o: ["Qué significa, gravedad y qué hacer", "Solo un nombre", "Un sonido", "El teléfono del cliente"]
+  e: "Si nadie sabe qué hacer con ella, sobra."
+  ref: "5-catálogo-de-alarmas"
+- q: "¿Qué es una buena evidencia?"
+  o: ["La salida de la orden con fecha y versión", "«Lo probé y va»", "Una captura sin fecha", "Un recuerdo"]
+  e: "Otra persona tiene que poder repetir la prueba."
+  ref: "7-evidencias-e-informe-de-pruebas"
+- q: "¿Por qué se mira el p95 y no la media?"
+  o: ["La media esconde a quien espera mucho", "Es más fácil de escribir", "Siempre es menor", "Porque lo pide k6"]
+  e: "Con una media de 0,2 s puede haber gente esperando 8."
+  ref: "4-indicadores-con-promql"
+parejas:
+- ["SLI", "Lo que se mide"]
+- ["SLO", "El objetivo"]
+- ["SLA", "El compromiso con el cliente"]
+- ["k6", "Pruebas de carga"]
+- ["ZAP", "Pruebas de seguridad web"]
+- ["Prueba de humo", "Comprobación rápida de lo básico"]
+caza:
+  titulo: "Informe de pruebas con tres errores"
+  lineas:
+  - ["Informe de pruebas · API 1.2.0 · 12/05, 10:00"]
+  - ["Entorno: preproducción, mismos límites que producción"]
+  - ["Humo: 5 de 5 correctas"]
+  - ["Carga: 50 peticiones/s durante 10 minutos, p95 de 240 ms"]
+  - ["Objetivo: p95 menor de 300 ms -> cumple"]
+  - ["Estrés: lanzado contra producción a mediodía", "Puede tirar el servicio en hora punta. Se hace en preproducción."]
+  - ["Seguridad: ZAP ha encontrado 2 avisos medios, no se anotan", "Se anotan todos, con responsable y fecha, aunque se acepten."]
+  - ["Recuperación: se mata un Pod y el servicio sigue"]
+  - ["Conclusión: disponibilidad del 100 % medida durante 10 minutos", "Diez minutos no permiten afirmarlo. Se mide durante semanas."]
+  - ["Firmas y fecha"]
