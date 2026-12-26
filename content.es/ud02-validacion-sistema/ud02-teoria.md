@@ -352,6 +352,9 @@ La validación no termina con el informe: los indicadores se **vigilan** para co
   explain: "La evidencia tiene que poder revisarse y reproducirse: texto con contexto."
 {{< /quiz >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud02-validacion-sistema/ud02-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Google SRE Book, cap. 4 *Service Level Objectives* y cap. 6 *Monitoring Distributed Systems* — <https://sre.google/sre-book/table-of-contents/>

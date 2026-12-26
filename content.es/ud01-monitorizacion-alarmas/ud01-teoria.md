@@ -356,6 +356,9 @@ spec:
   explain: "En el mismo elemento se combinan con Y; en elementos separados, con O."
 {{< /quiz >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-monitorizacion-alarmas/ud01-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Prometheus: *Overview*, *Metric types*, *Recording rules* y *Alerting rules* — <https://prometheus.io/docs/>

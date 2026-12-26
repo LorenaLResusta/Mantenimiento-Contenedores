@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Dónde debe escribir sus registros un contenedor?"
+  o: ["En la salida estándar", "En un fichero interno", "En la imagen", "En un correo"]
+  e: "Así los recoge el motor y se pueden centralizar."
+  ref: "1-registros-en-un-sistema-de-contenedores"
+- q: "¿Por qué se centralizan los registros?"
+  o: ["Si el Pod desaparece, sus registros locales también", "Para gastar más disco", "Por estética", "Para ocultarlos"]
+  e: "Además se buscan todos en un sitio."
+  ref: "2-centralizar-con-loki-y-alloy"
+- q: "¿Qué ventaja tiene un registro estructurado en JSON?"
+  o: ["Se puede filtrar por campos", "Es más bonito", "Ocupa menos siempre", "No necesita fecha"]
+  e: "Por ejemplo, todas las peticiones de más de un segundo."
+  ref: "1-registros-en-un-sistema-de-contenedores"
+- q: "Ves muchos accesos correctos a las 4:00 desde un país inesperado. ¿Qué haces?"
+  o: ["Investigar: un acceso correcto también puede ser un ataque", "Nada, son correctos", "Borrarlos", "Reiniciar"]
+  e: "Una clave robada entra a la primera."
+  ref: "4-accesos-al-sistema"
+- q: "Un contenedor se reinicia con código 1. ¿Qué suele ser?"
+  o: ["Un error de la propia aplicación", "Falta de memoria", "Un `docker stop`", "Un corte de luz"]
+  e: "El 137 indica que lo han matado, a menudo por memoria."
+  ref: "5-fallos-y-reinicios-de-la-aplicación"
+- q: "El límite de CPU se alcanza a menudo. ¿Qué notas?"
+  o: ["La aplicación va más lenta, pero no se cae", "Se cae", "Se borra", "Nada nunca"]
+  e: "Con la memoria es distinto: al pasarse, lo matan."
+  ref: "6-rendimiento-de-nodos-y-contenedores"
+- q: "¿Qué NO debe aparecer nunca en un registro?"
+  o: ["Contraseñas y datos personales innecesarios", "La hora", "El nivel", "El nombre del servicio"]
+  e: "Mucha gente y muchas herramientas leen los registros."
+  ref: "1-registros-en-un-sistema-de-contenedores"
+parejas:
+- ["LogQL", "Consultas en Loki"]
+- ["Alloy", "Recoge y envía los registros"]
+- ["`--previous`", "Registro del contenedor anterior"]
+- ["Rotación", "Evita que los registros llenen el disco"]
+- ["OOMKilled", "Eliminado por falta de memoria"]
+- ["fail2ban", "Bloquea IP que insisten"]
+caza:
+  titulo: "Revisión semanal de registros con tres errores"
+  lineas:
+  - ["Lunes, revisión semanal de BiciAlacant"]
+  - ["1. Errores por aplicación en los últimos 7 días."]
+  - ["2. Reinicios de Pods y su motivo."]
+  - ["3. La API se ha reiniciado 14 veces, pero ahora está en verde: correcto.", "Catorce reinicios son un síntoma. Hay que ver la causa aunque ahora funcione."]
+  - ["4. Accesos fallidos por IP."]
+  - ["5. Los accesos correctos no se miran.", "Una cuenta robada aparece ahí. Se revisan horas y lugares raros."]
+  - ["6. Uso de CPU y memoria frente a sus límites."]
+  - ["7. Se activa el nivel DEBUG en producción para siempre.", "Llena el almacenamiento y puede guardar datos sensibles. Solo un rato y con cuidado."]
+  - ["8. Se anotan las acciones con responsable."]

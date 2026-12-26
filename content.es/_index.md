@@ -39,12 +39,18 @@ flowchart LR
 Cada unidad tiene una página de **teoría** y una de **prácticas** clasificadas en **guiadas**, **autónomas**, **retos** y **tarea del proyecto**, con su ficha de duración, dificultad, RA/CE, software y entrega.
 
 <div class="sad-cards">
-  <div class="sad-card"><span class="sad-card-ra">RA1 · 9 h</span><h3>UD01 · Integración con monitorización y alarmas</h3><p>Exportadores y ServiceMonitor, umbrales, reglas de agregación, Alertmanager, categorización de alarmas y auditoría de puertos.</p><div class="sad-card-links"><a href="ud01-monitorizacion-alarmas/ud01-teoria/">Teoría</a> · <a href="ud01-monitorizacion-alarmas/ud01-practicas/">Prácticas</a></div></div>
-  <div class="sad-card"><span class="sad-card-ra">RA2 · 9 h</span><h3>UD02 · Validación del sistema desplegado</h3><p>Catálogo de métricas, indicadores (SLI/SLO) con PromQL, catálogo de alarmas y pruebas funcionales, de carga, estrés y seguridad.</p><div class="sad-card-links"><a href="ud02-validacion-sistema/">Unidad</a></div></div>
-  <div class="sad-card"><span class="sad-card-ra">RA3 · 8 h</span><h3>UD03 · Extracción de datos</h3><p>Revisión periódica de registros con Loki, accesos y fuerza bruta, reinicios y volcados, rendimiento de nodos y contenedores.</p><div class="sad-card-links"><a href="ud03-extraccion-datos/">Unidad</a></div></div>
-  <div class="sad-card"><span class="sad-card-ra">RA4 · 12 h</span><h3>UD04 · Copias de seguridad y actualizaciones</h3><p>CronJobs de copia, Garage y rotación, restauración en un entorno de pruebas, Trivy, parches, actualización sin pérdida y trazabilidad.</p><div class="sad-card-links"><a href="ud04-backup-actualizaciones/">Unidad</a></div></div>
-  <div class="sad-card"><span class="sad-card-ra">RA5 · 7 h</span><h3>UD05 · Terminación del contenedor</h3><p>Baja ordenada, liberación de recursos, borrado seguro de copias, registros y datos sensibles, desintegración de la monitorización y práctica final.</p><div class="sad-card-links"><a href="ud05-terminacion/">Unidad</a></div></div>
+  <div class="sad-card"><span class="sad-card-ra">RA1 · 9 h</span><h3>UD01 · Integración con monitorización y alarmas</h3><p>Exportadores y ServiceMonitor, umbrales, reglas de agregación, Alertmanager, categorización de alarmas y auditoría de puertos.</p><div class="sad-card-links"><a href="ud01-monitorizacion-alarmas/ud01-teoria/">Teoría</a> · <a href="ud01-monitorizacion-alarmas/ud01-practicas/">Prácticas</a> · <a href="ud01-monitorizacion-alarmas/ud01-juego/">Juego</a></div></div>
+  <div class="sad-card"><span class="sad-card-ra">RA2 · 9 h</span><h3>UD02 · Validación del sistema desplegado</h3><p>Catálogo de métricas, indicadores (SLI/SLO) con PromQL, catálogo de alarmas y pruebas funcionales, de carga, estrés y seguridad.</p><div class="sad-card-links"><a href="ud02-validacion-sistema/">Unidad</a> · <a href="ud02-validacion-sistema/ud02-juego/">Juego</a></div></div>
+  <div class="sad-card"><span class="sad-card-ra">RA3 · 8 h</span><h3>UD03 · Extracción de datos</h3><p>Revisión periódica de registros con Loki, accesos y fuerza bruta, reinicios y volcados, rendimiento de nodos y contenedores.</p><div class="sad-card-links"><a href="ud03-extraccion-datos/">Unidad</a> · <a href="ud03-extraccion-datos/ud03-juego/">Juego</a></div></div>
+  <div class="sad-card"><span class="sad-card-ra">RA4 · 12 h</span><h3>UD04 · Copias de seguridad y actualizaciones</h3><p>CronJobs de copia, Garage y rotación, restauración en un entorno de pruebas, Trivy, parches, actualización sin pérdida y trazabilidad.</p><div class="sad-card-links"><a href="ud04-backup-actualizaciones/">Unidad</a> · <a href="ud04-backup-actualizaciones/ud04-juego/">Juego</a></div></div>
+  <div class="sad-card"><span class="sad-card-ra">RA5 · 7 h</span><h3>UD05 · Terminación del contenedor</h3><p>Baja ordenada, liberación de recursos, borrado seguro de copias, registros y datos sensibles, desintegración de la monitorización y práctica final.</p><div class="sad-card-links"><a href="ud05-terminacion/">Unidad</a> · <a href="ud05-terminacion/ud05-juego/">Juego</a></div></div>
 </div>
+
+## Tu progreso
+
+Cada unidad tiene un **juego** con tres retos: quiz, parejas y caza de errores. Complétalos para ganar su medalla y subir de nivel. Las marcas se guardan solo en este navegador.
+
+{{< progreso >}}
 
 ## Relación entre unidades y resultados de aprendizaje
 

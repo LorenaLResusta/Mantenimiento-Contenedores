@@ -250,6 +250,9 @@ Para **comparar** hay que fijar las condiciones: misma carga (el `carga.js` de l
   explain: "Solo con la misma carga se puede atribuir la diferencia al cambio."
 {{< /quiz >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-extraccion-datos/ud03-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Kubernetes: *Logging Architecture* — <https://kubernetes.io/docs/concepts/cluster-administration/logging/>
