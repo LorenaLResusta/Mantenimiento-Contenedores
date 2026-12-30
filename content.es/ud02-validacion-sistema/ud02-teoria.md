@@ -127,6 +127,8 @@ Si el objetivo es el 99,5 %, el 0,5 % restante es el **presupuesto de error**: l
 
 El presupuesto cambia decisiones de operación: si a mitad de mes ya se ha gastado el 80 %, se aplazan las actualizaciones arriesgadas (UD04) hasta el mes siguiente.
 
+{{< ilustra id="ud02-presupuesto" alt="Con un objetivo del 99,9 por ciento, en 30 días se puede fallar 43 minutos. Una caída de 25 deja 18. Mientras quede presupuesto se pueden hacer cambios; si se acaba, se para y se arregla." pie="99,9 % de 30 días deja 43 minutos para fallar. Se gastan como el dinero." >}}
+
 ### 3.2 La tasa de consumo (*burn rate*)
 
 Avisar cuando el SLI baja del 99,5 % en 5 minutos genera demasiadas alarmas; avisar a fin de mes es demasiado tarde. Se vigila la **velocidad** a la que se gasta el presupuesto:
@@ -165,6 +167,8 @@ Un **indicador** es una fórmula sobre los contadores que da un número interpre
 
 > [!WARNING]
 > Nunca hagas la media de percentiles (`avg(histogram_quantile(...))` por Pod): el resultado no es el percentil del total. Suma primero los cubos de todas las réplicas (`sum by (le)`) y calcula el percentil después.
+
+{{< ilustra id="ud02-percentil" alt="Tiempos de diez peticiones: nueve tardan unos 100 milisegundos y una tarda 2000. La media da 290, que no describe a nadie. El percentil 90 dice que nueve de cada diez tardan 100 o menos y el máximo enseña la lenta." pie="La media sale 290 ms y ninguna petición tarda eso." >}}
 
 ### 4.2 Umbrales: de dónde salen
 
@@ -213,6 +217,8 @@ Ejemplo:
 | **Picos** (*spike*) | ¿Aguanta un salto brusco? | k6 | Errores puntuales aceptables, sin caídas |
 | **Resistencia** (*soak*) | ¿Se degrada con las horas? | k6 durante horas | Memoria y latencia estables |
 | **Seguridad** | ¿Expone vulnerabilidades conocidas? | OWASP ZAP (*baseline*) | Sin alertas altas; las medias justificadas o corregidas |
+
+{{< ilustra id="ud02-cargas" alt="Tres formas de cargar una aplicación. Carga: sube hasta lo normal y se mantiene. Estrés: sigue subiendo hasta que se rompe. Pico: un golpe repentino y vuelta a lo normal." pie="Lo que cambia es la forma de la curva de usuarios." >}}
 
 ### 6.1 Pruebas de rendimiento con k6
 

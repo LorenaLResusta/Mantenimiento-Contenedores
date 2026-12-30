@@ -47,6 +47,8 @@ La versión 1.1.0 de la API publica sus métricas en `/metrics`, pero nadie las 
 
 #### Desarrollo
 
+{{< ilustra id="ud01-p-punto" alt="Los tres puntos que se comprueban en la práctica: que el dato sale del contenedor, que llega a Prometheus igual y que queda guardado. En medio está la política de red." pie="Tres puntos que comprobar, en este orden. El candado es la política de red." >}}
+
 {{% steps %}}
 
 1. **Comprueba el origen.** Lee `/metrics` desde dentro del contenedor (con `exec` no pasas por la red, así que la política no afecta):

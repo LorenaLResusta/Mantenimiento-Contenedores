@@ -48,6 +48,8 @@ flowchart LR
 
 {{< relacion "despliegue" "ud04-redes-almacenamiento/ud04-teoria/#63-modos-de-acceso-y-política-de-recuperación|UD04 · Política de recuperación de los PV" >}}
 
+{{< ilustra id="ud05-sobrevive" alt="Al ejecutar kubectl delete desaparecen los pods y los servicios. Siguen existiendo las copias de seguridad, los registros, los volúmenes con política Retain, las imágenes y el DNS." pie="A la derecha, lo que hay que borrar aparte." >}}
+
 Borrar el espacio de nombres `bicialacant` elimina sus Pods, Services, Deployments, Secrets y PVC. Pero muchas cosas **no están dentro** del espacio de nombres:
 
 | Recurso | Por qué sobrevive | Cómo se elimina |

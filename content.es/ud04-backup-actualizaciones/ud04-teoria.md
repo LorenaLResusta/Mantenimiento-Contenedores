@@ -35,6 +35,8 @@ El acuerdo de servicio de BiciAlacant dice: «se puede perder como mucho **24 ho
 
 Una **política de copias** responde por escrito a: qué se copia, cada cuánto, con qué herramienta, dónde se guarda, cuánto tiempo se conserva, quién lo comprueba y cómo se restaura.
 
+{{< ilustra id="rpo-rto" alt="Línea de tiempo. Última copia a las 2:00, el fallo a las 11:00 y el servicio vuelve a las 13:00. Entre la copia y el fallo se pierden datos: eso limita el RPO. Entre el fallo y la vuelta no hay servicio: eso limita el RTO." pie="RPO mira hacia atrás, a los datos perdidos. RTO mira hacia delante, al tiempo parados." >}}
+
 ### 1.1 La regla 3-2-1
 
 - **3** copias de los datos (el original y dos más).
@@ -58,6 +60,8 @@ No se guardan todas las copias para siempre: ocupan espacio, cuestan dinero y, s
 ## 2. Qué hay que copiar en un sistema de contenedores
 
 {{< relacion "despliegue" "ud04-redes-almacenamiento/ud04-teoria/#62-volúmenes-persistentes-pv-pvc-y-storageclass|UD04 · PV, PVC y StorageClass" "ud05-seguridad-monitorizacion/ud05-teoria/#7-gestión-de-secretos|UD05 · Gestión de secretos" "ud03-kubernetes/ud03-teoria/#62-statefulset|UD03 · StatefulSet" >}}
+
+{{< ilustra id="ud04-que-copiar" alt="Qué se copia y qué no. Los contenedores no: se vuelven a crear desde la imagen. Sí hay que copiar los datos de los volúmenes, los ficheros de configuración y los secretos." pie="El contenedor se recrea; los datos, no." >}}
 
 Un contenedor se puede recrear desde su imagen: **no se copia**. Lo que no se puede recrear es lo que hay que proteger:
 
@@ -171,6 +175,8 @@ Una imagen de contenedor es una pila de componentes, y **cada capa envejece**:
 
 Etiquetas flotantes como `postgres:17-alpine` o `latest` son cómodas, pero **la imagen cambia sin que cambie el manifiesto**: hoy y mañana puedes estar ejecutando cosas distintas. En producción se fija la versión completa (`postgres:17.6-alpine3.22`) o, mejor, el **resumen** (`postgres@sha256:…`), y se actualiza **a propósito**.
 
+{{< ilustra id="ud08-semver" alt="La versión 2.4.1 por partes. 2 es la mayor: sube si algo deja de ser compatible. 4 es la menor: sube si se añade algo. 1 es el parche: sube si solo se arreglan fallos." pie="Qué número sube según el cambio." >}}
+
 ### 7.2 Vulnerabilidades: CVE, SBOM y escáneres
 
 {{< relacion "despliegue" "ud05-seguridad-monitorizacion/ud05-teoria/#2-cadena-de-suministro-de-imágenes|UD05 · Cadena de suministro de imágenes" >}}
@@ -206,9 +212,13 @@ Si la versión nueva cambia la base de datos, la migración se diseña para que 
 
 Una migración que **borra o renombra** algo de golpe convierte la vuelta atrás en una restauración desde copia, con la pérdida de datos que eso supone.
 
+{{< ilustra id="ud04-ampliar-contraer" alt="Cambiar el nombre de una columna en tres pasos. Uno, se añade la nueva junto a la vieja y se copian los datos. Dos, la aplicación pasa a usar la nueva. Tres, cuando nadie usa la vieja, se borra. En los dos primeros pasos se puede volver atrás." pie="Entre medias valen las dos columnas: así se puede volver atrás." >}}
+
 ### 8.3 Estrategias de despliegue y vuelta atrás
 
 {{< relacion "despliegue" "ud03-kubernetes/ud03-teoria/#9-actualizaciones-y-vuelta-atrás|UD03 · Actualizaciones y vuelta atrás" >}}
+
+{{< ilustra id="ud04-estrategias" alt="Tres maneras de cambiar de versión. Progresiva: se sustituyen los pods de uno en uno. Azul y verde: se prepara la nueva entera y se cambia todo el tráfico de golpe. Canario: la nueva recibe primero un 10 por ciento." pie="Progresiva, de uno en uno; azul-verde, todo de golpe; canario, unos pocos primero." >}}
 
 | Estrategia | Cómo | Vuelta atrás |
 |---|---|---|

@@ -60,6 +60,8 @@ flowchart LR
 
 {{< relacion "despliegue" "ud05-seguridad-monitorizacion/ud05-teoria/#81-prometheus|UD05 · Prometheus" "ud03-kubernetes/ud03-teoria/#11-empaquetado-helm-y-kustomize|UD03 · Helm" >}}
 
+{{< ilustra id="ud01-pull" alt="Prometheus va cada 15 segundos a preguntar a cada aplicación por su dirección /metrics. Son las aplicaciones las que esperan; no envían nada." pie="Prometheus pregunta; si alguien no contesta, eso ya es una señal." >}}
+
 Prometheus **pregunta** a cada objetivo (*target*) cada pocos segundos: hace un `GET /metrics` y guarda lo que recibe. A esto se le llama ***scrape***. La aplicación no envía nada: solo publica sus contadores en texto plano.
 
 ```text
@@ -142,6 +144,8 @@ El tipo de una métrica decide qué operaciones tienen sentido:
 | **Histogram** | Cuenta observaciones en «cubos» (`_bucket`, `_sum`, `_count`) | `bicialacant_duracion_peticion_segundos` | Percentiles con `histogram_quantile()` |
 | **Info** | Etiquetas constantes con valor 1 | `bicialacant_build_info{version="1.1.0"}` | Saber qué versión corre en cada Pod |
 
+{{< ilustra id="ud01-tipos-metrica" alt="Contador: solo sube, como las peticiones servidas. Medidor: sube y baja, como la memoria usada. Histograma: reparte los valores en cajones, como cuántas peticiones tardaron menos de 100 milisegundos." pie="Tres formas de medir para tres tipos de pregunta." >}}
+
 ```text
 rate(bicialacant_peticiones_total[5m])                       # peticiones por segundo (media de 5 min)
 increase(kube_pod_container_status_restarts_total[1h])       # reinicios en la última hora
@@ -171,6 +175,8 @@ Una regla de alerta en Prometheus tiene cuatro partes:
 ```
 
 Una alarma pasa por tres estados: **inactive** (la condición no se cumple), **pending** (se cumple, pero aún no durante `for`) y **firing** (se envía a Alertmanager).
+
+{{< ilustra id="ud01-umbral" alt="Uso de CPU en el tiempo con un umbral del 80 por ciento. Un pico corto lo supera un momento y no avisa. Más tarde se queda por encima cinco minutos y entonces salta la alarma." pie="El tiempo de espera evita avisar por cada pico." >}}
 
 ### 4.1 Umbrales sobre cadenas de texto de los eventos
 
