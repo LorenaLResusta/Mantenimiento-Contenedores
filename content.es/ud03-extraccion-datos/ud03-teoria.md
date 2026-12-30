@@ -64,6 +64,8 @@ flowchart LR
 
 **Loki** es el «Prometheus de los registros»: guarda líneas de texto con **etiquetas** (`namespace`, `app`, `pod`, `container`) y solo indexa las etiquetas, no el texto. Por eso es barato de operar, pero obliga a pensar bien las etiquetas: pocas y con pocos valores distintos (nunca un identificador de usuario o de petición).
 
+{{< ilustra id="ud03-loki" alt="Sin centralizar, cada contenedor guarda sus registros y se pierden al borrarlo. Con Alloy y Loki, Alloy los recoge de todos, Loki los guarda y Grafana los enseña." pie="El contenedor se borra, pero sus registros ya están en otro sitio." >}}
+
 **Grafana Alloy** es el agente que recoge los registros y los envía a Loki. En el laboratorio descubre los Pods a través de la API de Kubernetes, añade las etiquetas, detecta el **nivel** de cada línea (`error`, `warning`…) y envía también los **eventos** de Kubernetes, para que no se pierdan a la hora.
 
 ### 2.1 LogQL
